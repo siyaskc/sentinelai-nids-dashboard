@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment and secrets
+.env
+.env.*
+
+# Datasets (download separately, see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+
+# Trained artifacts (regenerate with the training script)
+models/*
+!models/.gitkeep
+!models/metrics.json
+*.joblib
+*.pt
+*.pkl
+
+# Generated reports and logs
+reports/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
