@@ -1,83 +1,55 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:020A04,45:00A82D,100:00FF41&text=SentinelAI&fontColor=FFFFFF&fontSize=62&fontAlignY=38&animation=fadeIn&desc=Five%20models.%20One%20verdict.%20Zero%20blind%20trust&descColor=FFFFFF&descSize=19&descAlignY=60" width="100%" alt="Gradient wave header for SentinelAI: Multi-Model Confidence-Aware Network Intrusion Detection Dashboard"/>
+<div align="center">
+  <img src="./assets/banner.svg" width="100%" alt="SentinelAI banner"/>
+</div>
 
-<img align="right" src="./assets/readme-hero.svg" width="340" alt="Matrix green code rain behind five model confidence bars and a crimson attack alert"/>
+<div align="center">
+  <img src="https://img.shields.io/badge/Stack-Python_·_FastAPI_·_React-0F172A?style=for-the-badge&labelColor=0F172A&logo=python&logoColor=22D3EE" alt="Tech stack"/>
+  <img src="https://img.shields.io/badge/Dataset-NSL--KDD-0F172A?style=for-the-badge&labelColor=0F172A" alt="Dataset"/>
+  <img src="https://img.shields.io/badge/Status-Scaffold_+_docs-0F172A?style=for-the-badge&labelColor=0F172A" alt="Status"/>
+  <img src="https://img.shields.io/badge/M.Sc.-Dissertation-0F172A?style=for-the-badge&labelColor=0F172A" alt="Project type"/>
+</div>
 
-# SentinelAI: Multi-Model Confidence-Aware Network Intrusion Detection Dashboard
-
-### Five models walk into a dashboard. It shows who's confident and who's guessing.
+<img align="right" src="./assets/readme-hero.svg" width="300" alt="Minimal chart of five model confidence bars feeding an ensemble bar and an attack alert"/>
 
 A web-based research prototype that classifies NSL-KDD-compatible network connection records as **Normal** or **Attack** with five models, and shows how confident and how much in agreement they are. It was developed as an M.Sc. Cyber Security and Digital Forensics dissertation project.
 
 > **Status:** repository scaffold and documentation. The source code (`backend/`, `frontend/`, `ml/`, `tests/`) is being added.
 
-- 🧪 **Five classifiers:** Logistic Regression, Random Forest, XGBoost, an MLP and a feature-token Transformer
-- 📊 **Official NSL-KDD split:** 125,973 training and 22,544 test records, no random re-splitting
-- 🚨 **Not just a label:** confidence, model agreement and record-level votes for every scan
-- 🎓 **M.Sc. dissertation project:** honest limitations section included
-
-![Python](https://img.shields.io/badge/Python_3.11%2F3.12-00A82D?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-00FF41?style=for-the-badge&logoColor=black)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Dissertation](https://img.shields.io/badge/M.Sc._DISSERTATION-DC143C?style=for-the-badge)
-![Status](https://img.shields.io/badge/STATUS-SCAFFOLD_%2B_DOCS-FF1744?style=for-the-badge)
-
 <br clear="all"/>
-
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=900&color=00FF41&background=020A04&center=true&vCenter=true&width=760&height=56&lines=Five+models.+One+dashboard.;Confidence%2C+agreement%2C+and+record-level+votes;Leakage-safe+preprocessing%2C+official+NSL-KDD+split;Intrusion+detection+that+shows+its+work" alt="Animated typing text for sentinelai-nids-dashboard"/>
-</div>
 
 ---
 
-## 🧭 Packet-to-Prediction Pipeline
+<h2 align="center">Features</h2>
 
-The documented design: records are prepared with train-fitted pipelines, scored by five models behind a FastAPI service, combined into an ensemble confidence, and shown in the React dashboard. The source code is still being added, so this is the planned flow described below.
+- **Five classifiers:** Logistic Regression, Random Forest, XGBoost, an MLP and a feature-token Transformer
+- **Official NSL-KDD split:** 125,973 training and 22,544 test records, no random re-splitting
+- **Not just a label:** confidence, model agreement and record-level votes for every scan
+
+<h2 align="center">Architecture</h2>
+
+Uploaded records go through one shared preparation path, every selected model scores them, and the ensemble averages the probabilities before the dashboard shows confidence and agreement.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#04140a','primaryTextColor':'#C8FFD6','primaryBorderColor':'#00FF41','lineColor':'#00FF41','tertiaryColor':'#020A04','edgeLabelBackground':'#020A04','fontFamily':'monospace'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f172a','primaryTextColor':'#e5e7eb','primaryBorderColor':'#22d3ee','secondaryColor':'#0f172a','tertiaryColor':'#0b1220','lineColor':'#64748b','edgeLabelBackground':'#0b1220','clusterBkg':'#0b1220','clusterBorder':'#1f2937','fontFamily':'monospace'}}}%%
 flowchart TB
-    DATA["📥 NSL-KDD traffic<br/>KDDTrain+ · KDDTest+<br/>or an uploaded CSV/TXT"] --> PREP["🧼 Leakage-safe preprocessing<br/>38 numeric + 3 categorical<br/>train-fitted encoders and scalers"]
-
-    subgraph API["⚡ FastAPI service · multi-model inference · loads saved artifacts"]
-        direction TB
-        M1["Logistic Regression"]
-        M2["Random Forest"]
-        M3["XGBoost"]
-        M4["MLP"]
-        M5["Feature Transformer"]
-        ENS["🎯 Ensemble and confidence engine<br/>mean probability · agreement · record votes"]
-    end
-
-    PREP --> M1
-    PREP --> M2
-    PREP --> M3
-    PREP --> M4
-    PREP --> M5
-    M1 --> ENS
-    M2 --> ENS
-    M3 --> ENS
-    M4 --> ENS
-    M5 --> ENS
-
-    ENS --> UI["📊 React + Vite dashboard<br/>Traffic Scanner · Recharts"]
-    UI --> RPT["📄 CSV and PDF reports"]
-    TRAIN["🏋️ ml/ training<br/>KDDTrain+ only · seed 42"] -.->|"joblib + checkpoint"| API
-
-    classDef green fill:#00FF41,stroke:#020A04,color:#020A04,stroke-width:2px;
-    classDef dark fill:#04140a,stroke:#00FF41,color:#C8FFD6,stroke-width:2px;
-    classDef red fill:#DC143C,stroke:#ffffff,color:#ffffff,stroke-width:2px;
-    classDef alert fill:#FF1744,stroke:#ffffff,color:#ffffff,stroke-width:2px;
-    class DATA,PREP,TRAIN dark;
-    class M1,M2,M3,M4,M5 green;
-    class ENS red;
-    class UI,RPT alert;
+    T["NSL-KDD traffic<br/>uploaded records"] --> P["Shared preprocessing<br/>train-fitted pipelines"]
+    P --> M1["Logistic Regression"]
+    P --> M2["Random Forest"]
+    P --> M3["XGBoost"]
+    P --> M4["MLP"]
+    P --> M5["Feature Transformer"]
+    M1 --> EN
+    M2 --> EN
+    M3 --> EN
+    M4 --> EN
+    M5 --> EN
+    EN["Ensemble engine<br/>mean probability · agreement"] --> API["FastAPI service"]
+    API --> UI["React dashboard<br/>CSV and PDF reports"]
+    classDef core fill:#0f172a,stroke:#22d3ee,stroke-width:2px,color:#e5e7eb;
+    classDef edge fill:#0b1220,stroke:#334155,stroke-width:1.5px,color:#cbd5e1;
+    class EN core;
+    class T,P,M1,M2,M3,M4,M5,API,UI edge;
 ```
-
-Binary labels only (Normal = 0, Attack = 1) at a 0.5 threshold. With several models selected, the ensemble probability is their arithmetic mean.
 
 ---
 
@@ -96,6 +68,10 @@ A user can upload a compatible file, select models, run a scan, compare probabil
 3. **Five models.** Logistic Regression, Random Forest and XGBoost as benchmarks, an MLP, and a feature-token Transformer (each feature becomes a token; d_model 24, 4 heads, 2 encoder layers, 5 epochs).
 4. **Binary labels.** Normal = 0, Attack = 1, decision threshold 0.5, random seed 42.
 5. **Online scanning.** A FastAPI service loads the saved artifacts, returns per-model attack probabilities, ensemble confidence, agreement and record-level votes, and generates reports.
+
+<br/>
+
+<h2 align="center">Results / Specs</h2>
 
 ## Results (KDDTest+)
 
@@ -144,6 +120,10 @@ Future work: newer datasets, probability calibration, multiclass detection and c
 └── docs/            figures and notes
 ```
 
+<br/>
+
+<h2 align="center">Setup & Usage</h2>
+
 ## How to run
 
 Requirements: Python 3.11 or 3.12, Node.js 20 or newer, and a modern browser. Developed on Windows 10/11.
@@ -160,22 +140,3 @@ Run the backend tests with `pytest tests/`.
 ## Author
 
 Muhammed Siyas K C, M.Sc. Cyber Security and Digital Forensics.
-
----
-
-## 📊 Repo Vibes
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=siyaskc&repo=sentinelai-nids-dashboard&title_color=00FF41&text_color=C8FFD6&icon_color=DC143C&bg_color=020A04&border_color=00FF41" alt="Repository card for sentinelai-nids-dashboard"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=siyaskc&layout=compact&langs_count=6&title_color=00FF41&text_color=C8FFD6&bg_color=020A04&border_color=00FF41" alt="Top languages card"/>
-
-![Last commit](https://img.shields.io/github/last-commit/siyaskc/sentinelai-nids-dashboard?style=for-the-badge&color=00FF41&labelColor=020A04)
-![Repo size](https://img.shields.io/github/repo-size/siyaskc/sentinelai-nids-dashboard?style=for-the-badge&color=DC143C&labelColor=020A04)
-![Top language](https://img.shields.io/github/languages/top/siyaskc/sentinelai-nids-dashboard?style=for-the-badge&color=00FF41&labelColor=020A04)
-
-</div>
-
-Made by [Muhammed Siyas K C](https://github.com/siyaskc) · [Portfolio](https://siyas.vercel.app/)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:DC143C,50:00A82D,100:00FF41" width="100%" alt="Gradient wave footer"/>
