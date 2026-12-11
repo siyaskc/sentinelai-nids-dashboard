@@ -1,4 +1,4 @@
-# Python
+# --- Python, Node, build output ---
 __pycache__/
 *.py[cod]
 .venv/
@@ -6,34 +6,60 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 *.egg-info/
-
-# Node / frontend
 node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Environment and secrets
-.env
-.env.*
-
-# Datasets (download separately, see data/README.md)
+# --- Datasets (download separately, see data/README.md) ---
 data/raw/*
 !data/raw/.gitkeep
 
-# Trained artifacts (regenerate with the training script)
+# --- Trained artifacts and reports ---
 models/*
 !models/.gitkeep
 !models/metrics.json
 *.joblib
 *.pt
 *.pkl
-
-# Generated reports and logs
 reports/
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+secrets.*
+*.secret
+credentials.json
+
+# --- Captures and logs ---
+*.pcap
+*.pcapng
+*.cap
 *.log
 
-# OS / editor
+# --- OS, editor, temp ---
 .DS_Store
 Thumbs.db
+*.swp
+*.bak
+*.tmp
 .vscode/
 .idea/
+
+# --- VM and lab images ---
+*.vmdk
+*.qcow2
+*.ova
+*.ovf
+*.iso
+*.vmem
+*.vmsn

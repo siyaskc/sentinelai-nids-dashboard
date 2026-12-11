@@ -75,6 +75,8 @@ A user can upload a compatible file, select models, run a scan, compare probabil
 
 ## Results (KDDTest+)
 
+Reported in the dissertation. The code that reproduces these figures is not yet published here.
+
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | Train time |
 |---|---|---|---|---|---|---|
 | Logistic Regression | 75.47 | 91.68 | 62.59 | 74.39 | 78.93 | 5.27 s |
@@ -125,6 +127,8 @@ Future work: newer datasets, probability calibration, multiclass detection and c
 <h2 align="center">Setup & Usage</h2>
 
 ## How to run
+
+> **Not runnable yet.** The source code and the `setup` / `start` scripts are not in this repository. These are the intended steps.
 
 Requirements: Python 3.11 or 3.12, Node.js 20 or newer, and a modern browser. Developed on Windows 10/11.
 
